@@ -1,0 +1,45 @@
+.page h1 {
+  margin: 0 0 16px;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5c6570;
+}
+
+.lead {
+  margin: 0;
+  font-size: 18px;
+  max-width: 38rem;
+}
+
+.services {
+  display: grid;
+  gap: 16px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services li {
+  padding: 16px 0;
+  border-top: 1px solid #d9d4cb;
+}
+
+.services h2 {
+  margin: 0 0 6px;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.services p {
+  margin: 0;
+}

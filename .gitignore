@@ -1,0 +1,6 @@
+.env
+.env.local
+
+# database dumps contain real data; copy them to the server manually
+db/*.sql
+db/*.sql.gz
