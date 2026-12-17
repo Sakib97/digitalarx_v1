@@ -48,20 +48,33 @@ function About() {
         {!isPending && !isError && offices.length > 0 && (
           <div className={styles.offices}>
             {offices.map((office, index) => (
-              <div key={office.id}>
-                <h3>Office {index + 1}</h3>
-                {office.address && <p>{office.address}</p>}
-                {office.phone != null && (
-                  <p>
-                    <a href={`tel:${office.phone}`}>{office.phone}</a>
-                  </p>
-                )}
-                {office.email && (
-                  <p>
-                    <a href={`mailto:${office.email}`}>{office.email}</a>
-                  </p>
-                )}
-              </div>
+              <article key={office.id} className={styles.card}>
+                <h3 className={styles.cardTitle}>Office {index + 1}</h3>
+                <dl className={styles.details}>
+                  {office.address && (
+                    <div className={styles.detail}>
+                      <dt>Address</dt>
+                      <dd>{office.address}</dd>
+                    </div>
+                  )}
+                  {office.phone != null && (
+                    <div className={styles.detail}>
+                      <dt>Phone</dt>
+                      <dd>
+                        <a href={`tel:${office.phone}`}>{office.phone}</a>
+                      </dd>
+                    </div>
+                  )}
+                  {office.email && (
+                    <div className={styles.detail}>
+                      <dt>Email</dt>
+                      <dd>
+                        <a href={`mailto:${office.email}`}>{office.email}</a>
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+              </article>
             ))}
           </div>
         )}
