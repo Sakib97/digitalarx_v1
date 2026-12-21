@@ -73,6 +73,24 @@ function About() {
                       </dd>
                     </div>
                   )}
+                  {office.web_page && (
+                    <div className={styles.detail}>
+                      <dt>Website</dt>
+                      <dd>
+                        <a
+                          href={
+                            /^https?:\/\//i.test(office.web_page)
+                              ? office.web_page
+                              : `https://${office.web_page}`
+                          }
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {office.web_page}
+                        </a>
+                      </dd>
+                    </div>
+                  )}
                 </dl>
               </article>
             ))}

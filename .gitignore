@@ -4,3 +4,7 @@
 # database dumps contain real data; copy them to the server manually
 db/*.sql
 db/*.sql.gz
+
+# backup folders
+backups/
+backups/*

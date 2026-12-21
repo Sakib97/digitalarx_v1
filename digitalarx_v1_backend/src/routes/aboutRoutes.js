@@ -29,7 +29,7 @@ function parsePhone(rawPhone) {
 router.get("/", async (req, res, next) => {
   try {
     const { rows } = await pool.query(
-      "SELECT id, phone, address, email FROM about ORDER BY id ASC"
+      "SELECT id, phone, address, email, web_page FROM about ORDER BY id ASC"
     );
     res.json(rows);
   } catch (err) {
@@ -46,7 +46,7 @@ router.get("/:id", async (req, res, next) => {
     }
 
     const { rows } = await pool.query(
-      "SELECT id, phone, address, email FROM about WHERE id = $1",
+      "SELECT id, phone, address, email, web_page FROM about WHERE id = $1",
       [id]
     );
 
