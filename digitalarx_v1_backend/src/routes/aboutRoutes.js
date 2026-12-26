@@ -29,9 +29,18 @@ function parsePhone(rawPhone) {
 router.get("/", async (req, res, next) => {
   try {
     const { rows } = await pool.query(
-      "SELECT id, phone, address, email, web_page FROM about ORDER BY id ASC"
+      "SELECT to_jsonb(about) AS data FROM about ORDER BY to_jsonb(about)->'id' ASC"
     );
-    res.json(rows);
+    const columns = ["id", "phone", "address", "email", "web_page"];
+    res.json(
+      rows.map(({ data }) =>
+        Object.fromEntries(
+          columns
+            .filter((column) => Object.hasOwn(data, column))
+            .map((column) => [column, data[column]])
+        )
+      )
+    );
   } catch (err) {
     next(err);
   }
